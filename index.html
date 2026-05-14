@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIGHT HOSTING | SIGMA STORM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #hero-video {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.3) contrast(1.5) saturate(1.2);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));
+            z-index: -1;
+        }
+
+        .thunder-flash {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            background: white;
+            opacity: 0;
+        }
+
+        @keyframes strike {
+            0%, 90%, 100% { opacity: 0; }
+            92% { opacity: 0.6; }
+            94% { opacity: 0.2; }
+            95% { opacity: 0.8; box-shadow: 0 0 100px #3b82f6; }
+        }
+        .bolt-active { animation: strike 0.3s ease-out; }
+
+        .typhoon-text {
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.8;
+            letter-spacing: -5px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            filter: drop-shadow(0 0 50px #3b82f6);
+        }
+
+        .card-blur {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            transition: 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .card-blur:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+            transform: scale(1.05) rotateX(5deg);
+        }
+
+        .btn-electric {
+            background: #3b82f6;
+            box-shadow: 0 0 20px #3b82f6;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .btn-electric:after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: rotate(45deg);
+            animation: move-shine 2s infinite;
+        }
+
+        @keyframes move-shine {
+            from { margin-left: -100%; }
+            to { margin-left: 100%; }
+        }
+
+        a { text-decoration: none; color: inherit; }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop playsinline id="hero-video">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-fast-driving-in-a-dark-tunnel-34521-large.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+    <div id="flash-div" class="thunder-flash"></div>
+
+    <div class="relative z-10 w-full min-h-screen flex flex-col">
+        <nav class="p-10 flex justify-between items-center">
+            <div class="text-3xl font-black italic tracking-tighter text-blue-500">LIGHT<span class="text-white">HOSTING</span></div>
+            <div class="flex space-x-12 text-sm font-bold tracking-[4px] text-gray-400 items-center">
+                <a href="#" class="hover:text-white">DASHBOARD</a>
+                <a href="https://discord.gg/me35HrWSh" target="_blank" class="text-blue-500 underline decoration-4 underline-offset-8">JOIN DISCORD</a>
+            </div>
+        </nav>
+
+        <main class="flex-grow flex flex-col items-center justify-center text-center px-4">
+            <h1 class="typhoon-text italic font-black uppercase">TYPHOON</h1>
+            <h1 class="typhoon-text italic font-black uppercase text-blue-500 mb-8">POWER</h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl font-medium tracking-wide mb-10">
+                Premium Hosting for <span class="text-white font-bold">HACKER SIGMAS</span>. Lag-free, high-performance storm.
+            </p>
+            <a href="https://discord.gg/me35HrWSh" target="_blank" class="btn-electric px-16 py-5 rounded-xl font-black italic tracking-widest text-xl uppercase">
+                Join Our Discord
+            </a>
+        </main>
+
+        <!-- Plans Section -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 p-10 max-w-full mx-auto">
+            <!-- Blaze -->
+            <div class="card-blur p-8 rounded-[2rem] text-center">
+                <h2 class="text-blue-400 text-lg tracking-widest font-bold">BLAZE</h2>
+                <div class="text-4xl font-black my-4 italic">₹150</div>
+                <ul class="text-xs text-gray-400 space-y-2 mb-8 uppercase font-bold tracking-tighter text-left">
+                    <li>20 GB RAM</li>
+                    <li>30 GB NVMe</li>
+                    <li>400% CPU</li>
+                </ul>
+                <a href="https://discord.com/channels/1283474862911787049/1503729981023588405" target="_blank" class="w-full btn-electric py-3 rounded-xl font-black text-xs italic tracking-widest block">ORDER</a>
+            </div>
+
+            <!-- Enderman -->
+            <div class="card-blur p-8 rounded-[2rem] text-center">
+                <h2 class="text-blue-400 text-lg tracking-widest font-bold">ENDERMAN</h2>
+                <div class="text-4xl font-black my-4 italic">₹220</div>
+                <ul class="text-xs text-gray-400 space-y-2 mb-8 uppercase font-bold tracking-tighter text-left">
+                    <li>30 GB RAM</li>
+                    <li>40 GB NVMe</li>
+                    <li>500% CPU</li>
+                </ul>
+                <a href="https://discord.com/channels/1283474862911787049/1503729981023588405" target="_blank" class="w-full btn-electric py-3 rounded-xl font-black text-xs italic tracking-widest block">ORDER</a>
+            </div>
+
+            <!-- Wither (Featured) -->
+            <div class="card-blur p-8 rounded-[2rem] text-center border-blue-500 bg-blue-900/10 scale-105">
+                <h2 class="text-blue-500 text-lg tracking-widest font-bold">WITHER</h2>
+                <div class="text-4xl font-black my-4 italic">₹280</div>
+                <ul class="text-xs text-gray-400 space-y-2 mb-8 uppercase font-bold tracking-tighter text-left">
+                    <li>47 GB RAM</li>
+                    <li>59 GB NVMe</li>
+                    <li>600% CPU</li>
+                </ul>
+                <a href="https://discord.com/channels/1283474862911787049/1503729981023588405" target="_blank" class="w-full btn-electric py-3 rounded-xl font-black text-xs italic tracking-widest block">ORDER</a>
+            </div>
+
+            <!-- Dragon -->
+            <div class="card-blur p-8 rounded-[2rem] text-center">
+                <h2 class="text-blue-400 text-lg tracking-widest font-bold">DRAGON</h2>
+                <div class="text-4xl font-black my-4 italic">₹450</div>
+                <ul class="text-xs text-gray-400 space-y-2 mb-8 uppercase font-bold tracking-tighter text-left">
+                    <li>59 GB RAM</li>
+                    <li>128 GB NVMe</li>
+                    <li>800% CPU</li>
+                </ul>
+                <a href="https://discord.com/channels/1283474862911787049/1503729981023588405" target="_blank" class="w-full btn-electric py-3 rounded-xl font-black text-xs italic tracking-widest block">ORDER</a>
+            </div>
+
+            <!-- Ender Dragon (Ultimate) -->
+            <div class="card-blur p-8 rounded-[2rem] text-center border-yellow-500/50">
+                <h2 class="text-yellow-500 text-lg tracking-widest font-bold uppercase">Ender Dragon</h2>
+                <div class="text-4xl font-black my-4 italic">₹550</div>
+                <ul class="text-xs text-gray-400 space-y-2 mb-8 uppercase font-bold tracking-tighter text-left">
+                    <li>79 GB RAM</li>
+                    <li>160 GB NVMe</li>
+                    <li>900% CPU</li>
+                </ul>
+                <a href="https://discord.com/channels/1283474862911787049/1503729981023588405" target="_blank" class="w-full bg-yellow-500 py-3 rounded-xl font-black text-xs italic shadow-[0_0_20px_#eab308] block">ORDER</a>
+            </div>
+        </div>
+
+        <footer class="p-10 text-center text-xs font-black tracking-[0.5em] text-gray-700">
+            MADE BY <span class="text-blue-500">SIGMA</span> | ALL RIGHTS RESERVED
+        </footer>
+    </div>
+
+    <script>
+        const flash = document.getElementById('flash-div');
+        function triggerLightning() {
+            if(Math.random() > 0.95) {
+                flash.classList.add('bolt-active');
+                setTimeout(() => flash.classList.remove('bolt-active'), 300);
+            }
+            setTimeout(triggerLightning, 500);
+        }
+        triggerLightning();
+
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 15;
+            const y = (e.clientY / window.innerHeight - 0.5) * 15;
+            const texts = document.querySelectorAll('.typhoon-text');
+            texts.forEach(t => t.style.transform = `translate(${x}px, ${y}px)`);
+        });
+    </script>
+</body>
+</html>
